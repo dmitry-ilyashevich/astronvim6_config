@@ -25,3 +25,6 @@ end
 
 require "lazy_setup"
 require "polish"
+
+-- Machine-local, git-ignored settings (lua/local/init.lua)
+if (vim.uv or vim.loop).fs_stat(vim.fn.stdpath "config" .. "/lua/local/init.lua") then require "local" end

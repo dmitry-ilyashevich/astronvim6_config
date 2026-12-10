@@ -1,3 +1,7 @@
+-- Machine-local, git-ignored config lives in lua/local/ (see lua/local/README.md)
+local local_dir = vim.fn.stdpath "config" .. "/lua/local"
+local function has_local(path) return (vim.uv or vim.loop).fs_stat(local_dir .. "/" .. path) ~= nil end
+
 require("lazy").setup({
   {
     "AstroNvim/AstroNvim",
@@ -12,7 +16,9 @@ require("lazy").setup({
     },
   },
   { import = "community" },
+  { import = "local.community", enabled = has_local "community.lua" },
   { import = "plugins" },
+  { import = "local.plugins", enabled = has_local "plugins" },
 } --[[@as LazySpec]], {
   -- Configure any other `lazy.nvim` configuration options here
   install = { colorscheme = { "astrotheme", "habamax" } },
